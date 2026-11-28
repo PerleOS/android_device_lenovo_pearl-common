@@ -144,11 +144,14 @@ PRODUCT_COPY_FILES += \
 # (keymaster, gatekeeper) allocates through it, and the 4.14 kernel has only the legacy ION ABI.
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
-# Display (CAF sm8150 display HAL, as on the LineageOS sm6150 devices)
+# Display (CAF sm8150 display HAL, as on the LineageOS sm6150 devices). gralloc.qcom is the
+# gralloc1 module that the stock camera and Adreno blobs load through hw_get_module("gralloc");
+# the camera's torch use case fails without it. Stock ships gralloc.sm6150.
 PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.4-service \
     android.hardware.graphics.mapper@3.0-impl-qti-display \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
+    gralloc.qcom \
     hwcomposer.qcom \
     vendor.qti.hardware.display.allocator-service \
     vendor.qti.hardware.memtrack-service
